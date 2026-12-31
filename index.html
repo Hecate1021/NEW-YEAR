@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027</title>
+
+    <!-- Google Fonts: Cinzel (luxury serif) & Montserrat (clean modern sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+         * 1. RESET & MIDNIGHT OBSIDIAN / EMERALD-NAVY SKY
+         * ============================================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(
+                ellipse at 50% 108%,
+                #0a2b2c 0%,
+                #061621 38%,
+                #030811 72%,
+                #010205 100%
+            );
+            font-family: 'Montserrat', sans-serif;
+            color: #f8f1e5;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Full-Viewport High-DPI Canvas */
+        #skyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Subtle Atmospheric Horizon Glow */
+        .horizon-glow {
+            position: fixed;
+            left: 50%;
+            bottom: -18vh;
+            transform: translateX(-50%);
+            width: 125vw;
+            height: 48vh;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(16, 98, 86, 0.26) 0%,
+                rgba(218, 178, 72, 0.08) 40%,
+                transparent 72%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ============================================================
+         * 2. FLOATING HERO STAGE & LUXURY TYPOGRAPHY
+         * ============================================================ */
+        .stage {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            pointer-events: none; /* Allows tapping/clicking anywhere on the sky */
+        }
+
+        .font-display {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Champagne-Gold Luxury Text Gradient */
+        .gold-gradient {
+            background: linear-gradient(
+                180deg,
+                #fffcf2 0%,
+                #f8e2a8 26%,
+                #dfb65c 54%,
+                #b88729 82%,
+                #f4d689 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 26px rgba(223, 182, 92, 0.3));
+        }
+
+        .subtitle {
+            font-size: clamp(0.85rem, 2.4vw, 1.45rem);
+            font-weight: 500;
+            letter-spacing: clamp(0.28em, 0.9vw, 0.48em);
+            padding-left: clamp(0.28em, 0.9vw, 0.48em); /* Optical centering for tracked text */
+            text-transform: uppercase;
+            color: rgba(246, 223, 164, 0.92);
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+            margin-bottom: clamp(0.35rem, 1.4vw, 0.9rem);
+        }
+
+        .year-heading {
+            font-size: clamp(4.5rem, 19vw, 11.8rem);
+            font-weight: 700;
+            line-height: 0.96;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        /* ============================================================
+         * 3. 2026 -> 2027 DIGIT TRANSITION & SHOCKWAVE RING
+         * ============================================================ */
+        .digit-slot {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 0.68em;
+            height: 1.04em;
+            overflow: visible;
+        }
+
+        .digit-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, opacity, filter;
+        }
+
+        /* Departing "6": lifts, tilts, and fades upward */
+        .digit-six {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg) scale(1);
+            transform-origin: center 75%;
+        }
+
+        .digit-six.exit {
+            animation: liftSixAway 1.05s cubic-bezier(0.5, 0.05, 0.65, 0.2) forwards;
+        }
+
+        @keyframes liftSixAway {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) scale(1);
+                filter: blur(0px);
+            }
+            28% {
+                opacity: 0.95;
+                transform: translateY(0.06em) rotateX(-10deg) scale(0.97);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1.28em) rotateX(62deg) scale(0.68);
+                filter: blur(6px);
+            }
+        }
+
+        /* Arriving "7": drops smoothly into place with golden glow */
+        .digit-seven {
+            opacity: 0;
+            transform: translateY(-1.35em) rotateX(-68deg) scale(1.16);
+            transform-origin: center 35%;
+        }
+
+        .digit-seven.enter {
+            animation: dropSevenIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes dropSevenIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-1.35em) rotateX(-68deg) scale(1.16);
+                filter: blur(8px) brightness(1.7);
+            }
+            48% {
+                opacity: 1;
+                transform: translateY(0.06em) rotateX(9deg) scale(1.04);
+                filter: blur(0px) brightness(1.38);
+            }
+            74% {
+                transform: translateY(-0.03em) rotateX(-3deg) scale(1.01);
+                filter: brightness(1.18);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        /* Radial Golden Shockwave Ring Behind "7" */
+        .shockwave-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0.78em;
+            height: 0.78em;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 236, 179, 0.94);
+            box-shadow:
+                0 0 32px rgba(242, 207, 120, 0.75),
+                inset 0 0 22px rgba(242, 207, 120, 0.38);
+            transform: translate(-50%, -50%) scale(0.2);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .shockwave-ring.burst {
+            animation: goldenShockwave 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes goldenShockwave {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.24);
+                border-width: 3px;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(2.85);
+                border-width: 0.5px;
+            }
+        }
+
+        /* Thin Champagne-Gold Divider */
+        .divider {
+            width: clamp(9rem, 32vw, 17rem);
+            height: 1px;
+            margin: clamp(1.1rem, 2.8vw, 1.75rem) auto;
+            background: linear-gradient(90deg, transparent, rgba(235, 199, 118, 0.65), transparent);
+        }
+
+        /* Single-Line Wish Message */
+        .wish-line {
+            max-width: 38rem;
+            font-size: clamp(0.68rem, 1.9vw, 0.92rem);
+            font-weight: 400;
+            letter-spacing: clamp(0.14em, 0.45vw, 0.22em);
+            line-height: 1.7;
+            text-transform: uppercase;
+            color: rgba(242, 214, 142, 0.92);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.88);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wish-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full-Viewport Night Sky & Fireworks Canvas -->
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+    <!-- Soft Atmospheric Horizon Glow -->
+    <div class="horizon-glow" aria-hidden="true"></div>
+
+    <!-- Floating Celebration Typography -->
+    <main class="stage">
+        <p class="subtitle font-display">Happy New Year</p>
+
+        <h1 class="year-heading font-display" aria-label="2026 transitioning to 2027">
+            <span class="gold-gradient">202</span>
+            <span id="digitSlot" class="digit-slot">
+                <span id="shockwaveRing" class="shockwave-ring"></span>
+                <span id="digitSix" class="digit-face digit-six gold-gradient">6</span>
+                <span id="digitSeven" class="digit-face digit-seven gold-gradient">7</span>
+            </span>
+        </h1>
+
+        <div class="divider"></div>
+
+        <p id="wishLine" class="wish-line">
+            Wishing you peace, big wins &amp; endless joy in 2027
+        </p>
+    </main>
+
+    <script>
+        (() => {
+            /* ------------------------------------------------------------
+             * 1. HIGH-DPI CANVAS SETUP & TWINKLING STARS
+             * ------------------------------------------------------------ */
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            const stars = [];
+            const rockets = [];
+            const particles = [];
+
+            // Luxury Palettes: Champagne Gold, Warm Amber, Emerald, Silver
+            const PALETTES = [
+                ['#fffaf0', '#f6dfa4', '#dfb65c', '#ffe8a8'], // Champagne Gold
+                ['#fde68a', '#fbbf24', '#f59e0b', '#fff6da'], // Warm Amber
+                ['#d1fae5', '#6ee7b7', '#f2cf78', '#fffaf0'], // Emerald & Gold
+                ['#ffffff', '#e2e8f0', '#f6dfa4', '#cbd5e1']  // Silver & Gold
+            ];
+
+            const rand = (min, max) => Math.random() * (max - min) + min;
+
+            function initStars() {
+                stars.length = 0;
+                const count = Math.min(Math.floor((width * height) / 8000), 180);
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height * 0.9,
+                        radius: rand(0.55, 1.8),
+                        alpha: rand(0.28, 0.92),
+                        phase: rand(0, Math.PI * 2),
+                        speed: rand(0.012, 0.036)
+                    });
+                }
+            }
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initStars();
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            /* ------------------------------------------------------------
+             * 2. REFINED 2D FIREWORKS PHYSICS ENGINE
+             *    - 0.98 friction deceleration
+             *    - ~0.8s particle decay lifespan
+             *    - Subtle gravity & short crisp tails
+             * ------------------------------------------------------------ */
+            class Rocket {
+                constructor(targetX, targetY, palette) {
+                    this.x = targetX + rand(-38, 38);
+                    this.y = height + 10;
+                    this.targetX = targetX;
+                    this.targetY = targetY;
+                    this.palette = palette;
+                    this.trail = [];
+                    this.dead = false;
+
+                    const dx = this.targetX - this.x;
+                    const dy = this.targetY - this.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const speed = rand(11.5, 15.5);
+
+                    this.vx = (dx / dist) * speed;
+                    this.vy = (dy / dist) * speed;
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 9) this.trail.shift();
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    // Gentle deceleration near burst height
+                    if (Math.hypot(this.targetX - this.x, this.targetY - this.y) < 115) {
+                        this.vx *= 0.96;
+                        this.vy *= 0.96;
+                    }
+
+                    if (this.y <= this.targetY || this.vy > -1.2) {
+                        this.dead = true;
+                        explode(this.x, this.y, this.palette);
+                    }
+                }
+
+                draw() {
+                    if (this.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let i = 1; i < this.trail.length; i++) {
+                            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        }
+                        ctx.strokeStyle = 'rgba(255, 232, 168, 0.58)';
+                        ctx.lineWidth = 1.8;
+                        ctx.stroke();
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fffaf0';
+                    ctx.fill();
+                }
+            }
+
+            class Particle {
+                constructor(x, y, angle, speed, color, isHeroBurst = false) {
+                    this.x = x;
+                    this.y = y;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.color = color;
+                    this.friction = 0.98;       // Smooth deceleration
+                    this.gravity = 0.055;       // Subtle downward drift
+                    this.alpha = 1;
+                    // ~0.8s lifespan at 60fps (~48 frames -> decay ~ 0.019 - 0.024)
+                    this.decay = rand(0.019, 0.024);
+                    this.radius = isHeroBurst ? rand(1.4, 2.6) : rand(1.2, 2.2);
+                    this.trail = [];
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 6) this.trail.shift();
+
+                    this.vx *= this.friction;
+                    this.vy *= this.friction;
+                    this.vy += this.gravity;
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                }
+
+                draw() {
+                    if (this.alpha <= 0) return;
+
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+
+                    // Short crisp explosion tail
+                    if (this.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let i = 1; i < this.trail.length; i++) {
+                            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        }
+                        ctx.strokeStyle = this.color;
+                        ctx.globalAlpha = this.alpha * 0.48;
+                        ctx.lineWidth = this.radius * 0.95;
+                        ctx.stroke();
+                    }
+
+                    // Glowing spark head
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
+            function explode(x, y, palette = null, count = 64, isHeroBurst = false) {
+                const chosen = palette || PALETTES[Math.floor(Math.random() * PALETTES.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + rand(-0.08, 0.08);
+                    const speed = isHeroBurst ? rand(2.2, 7.6) : rand(1.8, 6.2);
+                    const color = chosen[Math.floor(Math.random() * chosen.length)];
+                    particles.push(new Particle(x, y, angle, speed, color, isHeroBurst));
+                }
+            }
+
+            function launchFirework(targetX = null, targetY = null) {
+                const tx = targetX !== null ? targetX : rand(width * 0.14, width * 0.86);
+                const ty = targetY !== null ? targetY : rand(height * 0.14, height * 0.48);
+                const palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+                rockets.push(new Rocket(tx, ty, palette));
+            }
+
+            /* ------------------------------------------------------------
+             * 3. 60FPS ANIMATION LOOP (AUTO-SHOW)
+             * ------------------------------------------------------------ */
+            let autoTimer = 0;
+            let nextAutoInterval = 66;
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Twinkling Stars
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.phase += s.speed;
+                    const twinkle = 0.45 + 0.55 * Math.sin(s.phase);
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 248, 228, ${s.alpha * twinkle})`;
+                    ctx.fill();
+                }
+
+                // Continuous Auto-Show Fireworks
+                autoTimer++;
+                if (autoTimer >= nextAutoInterval) {
+                    autoTimer = 0;
+                    nextAutoInterval = Math.floor(rand(52, 96));
+                    launchFirework();
+                }
+
+                // Update & draw ascending rockets
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    rockets[i].update();
+                    rockets[i].draw();
+                    if (rockets[i].dead) rockets.splice(i, 1);
+                }
+
+                // Update & draw burst particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].alpha <= 0) particles.splice(i, 1);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            /* ------------------------------------------------------------
+             * 4. DESKTOP & MOBILE TOUCH INTERACTION
+             * ------------------------------------------------------------ */
+            function launchAtClientPoint(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                launchFirework(clientX - rect.left, clientY - rect.top);
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'touch') return; // Handled cleanly by touchstart
+                launchAtClientPoint(e.clientX, e.clientY);
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (!e.touches || e.touches.length === 0) return;
+                const touch = e.touches[0];
+                launchAtClientPoint(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            /* ------------------------------------------------------------
+             * 5. IMMEDIATE 2026 -> 2027 TRANSITION & SYNCHRONIZED BURST
+             * ------------------------------------------------------------ */
+            const digitSlot = document.getElementById('digitSlot');
+            const digitSix = document.getElementById('digitSix');
+            const digitSeven = document.getElementById('digitSeven');
+            const shockwaveRing = document.getElementById('shockwaveRing');
+            const wishLine = document.getElementById('wishLine');
+
+            function triggerGoldenHeroBurst() {
+                const rect = digitSlot.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                explode(
+                    cx,
+                    cy,
+                    ['#fffaf0', '#f6dfa4', '#dfb65c', '#6ee7b7', '#ffffff'],
+                    78,
+                    true
+                );
+                launchFirework(width * 0.24, height * 0.28);
+                launchFirework(width * 0.76, height * 0.26);
+            }
+
+            function startYearTransition() {
+                // Hold "2026" steady for exactly 2 seconds (2000ms) before starting the flip
+                setTimeout(() => {
+                    digitSix.classList.add('exit');
+                }, 2000);
+
+                setTimeout(() => {
+                    digitSeven.classList.add('enter');
+                }, 2340);
+
+                setTimeout(() => {
+                    shockwaveRing.classList.add('burst');
+                    triggerGoldenHeroBurst();
+                    wishLine.classList.add('visible');
+                }, 2770);
+            }
+
+            window.addEventListener('load', () => {
+                animate();
+                launchFirework(width * 0.28, height * 0.28);
+                launchFirework(width * 0.72, height * 0.24);
+                startYearTransition();
+            });
+        })();
+    </script>
+</body>
+</html>
