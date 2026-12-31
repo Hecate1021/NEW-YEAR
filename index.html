@@ -587,20 +587,20 @@
             }
 
             function startYearTransition() {
-                // Hold "2026" steady for exactly 2 seconds (2000ms) before starting the flip
+                // Hold "2026" steady for exactly 1 second (1000ms) before starting the flip
                 setTimeout(() => {
                     digitSix.classList.add('exit');
-                }, 2000);
+                }, 1000);
 
                 setTimeout(() => {
                     digitSeven.classList.add('enter');
-                }, 2340);
+                }, 1340);
 
                 setTimeout(() => {
                     shockwaveRing.classList.add('burst');
                     triggerGoldenHeroBurst();
                     wishLine.classList.add('visible');
-                }, 2770);
+                }, 1770);
             }
 
             window.addEventListener('load', () => {
